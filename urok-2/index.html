@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 2. Прожарка идеи и сбор контекста</title>
+<meta name="description" content="Скилл grill-me: как прожарить идею до сборки, сохранить решения в файл и сделать по нему сайт.">
+<style>
+/* Цвет страницы — цвет шага цикла на картинке. Урок 2 — «идея», жёлтый. */
+:root {
+  --step: #ffff00;
+  --ink: #000;
+  --paper: #fff;
+  --soft: #f1f1f1;
+  --blue: #0050c8;
+  --pink: #ff0090;
+  --head: "Comic Sans MS", "Comic Neue", "Marker Felt", sans-serif;
+  --text: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; scroll-behavior: smooth; }
+html.show { font-size: 156%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); line-height: 1.55; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4rem); max-width: 14ch; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); margin-block-end: 1.2rem; }
+h3 { font-size: 1.2rem; margin-block: 1.8rem .4rem; }
+p, li { max-width: 62ch; text-wrap: pretty; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-inline-start: 1.4rem; margin: 0 0 1rem; }
+li { margin-block-end: .5rem; }
+a { color: var(--blue); }
+:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+.show .wrap { width: min(100% - 4rem, 50rem); }
+
+header { background: var(--step); padding-block: 4rem 3rem; }
+header p { font-size: 1.25rem; margin-block: 1.4rem 0; max-width: 38ch; }
+.edge { display: block; width: 100%; height: 26px; fill: var(--step); }
+
+section { padding-block: 2.6rem; }
+.show section { min-height: 100svh; padding-block: 2.2rem; }
+.big { font-family: var(--head); font-size: 1.35rem; line-height: 1.35; }
+.mark { background: var(--step); padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+img { display: block; width: 100%; height: auto; }
+
+.table { overflow-x: auto; margin-block-end: 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; vertical-align: top; padding: .7rem 1rem .7rem 0; border-block-end: 3px solid var(--ink); }
+th { font-family: var(--head); }
+
+.prompt { background: var(--soft); border: 3px solid var(--ink); padding: 1rem 1.1rem; margin-block: 1rem 1.4rem; }
+.prompt pre { margin: 0; white-space: pre-wrap; font: inherit; }
+.prompt .copy { display: flex; align-items: center; gap: .8rem; margin-block-end: .8rem; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--step); border: 3px solid var(--ink); padding: .3rem .9rem; min-block-size: 2.4rem; cursor: pointer; }
+button:active { translate: 2px 2px; }
+
+.star { border-inline-start: 12px solid var(--pink); padding-inline-start: 1.3rem; }
+.talk { border-inline-start: 6px solid var(--ink); padding-inline-start: 1.1rem; margin-block-end: 1rem; }
+.talk p { margin-block-end: .6rem; }
+.done { background: var(--step); padding: 1rem 1.2rem; }
+.done p { margin: 0; }
+footer { padding-block: 1rem 5rem; }
+.mode { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; font-size: .9rem; }
+.show .mode { position: absolute; inset-block: 1rem auto; font-size: .6rem; }
+.show img { width: auto; max-width: 100%; max-height: 62svh; }
+@media (max-width: 45rem) { .mode { display: none; } }
+@media (max-width: 30rem) { th, td { font-size: .82rem; padding-inline-end: .5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .mode, .copy { display: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Прожарка идеи и сбор контекста</h1>
+    <p>Урок 2. Скилл grill-me расспрашивает вас, пока идея не станет ясной. Решения сохраняем в файл и делаем по нему сайт.</p>
+  </div>
+</header>
+<svg class="edge" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V10H1130V18H1010V12H900V22H760V14H640V8H520V20H380V26H250V16H140V22H60V12H0Z"/></svg>
+
+<main>
+<section id="karta"><div class="wrap">
+  <h2>Мы на первом шаге: идея и анализ</h2>
+  <img src="cikl.png" width="1400" height="788" alt="Цикл разработки по кругу: идея, план, спека, код, ревью, правки, приёмка">
+  <p>На первом уроке мы прыгнули сразу в «код»: одно сообщение, и сайт готов. Сегодня возвращаемся к началу круга и думаем до сборки.</p>
+</div></section>
+
+<section id="kontekst"><div class="wrap">
+  <h2>Почему визитка вышла не про вас</h2>
+  <p>Вот всё, что ИИ знал обо мне на первом уроке:</p>
+  <div class="prompt"><pre>Сделай одностраничный сайт-визитку. Я Николай Демчишин, 5 лет в разработке. Создаю продукты и автоматизирую процессы с помощью ИИ-агентов. Сайт на русском, одна страница, должен хорошо выглядеть на телефоне.</pre></div>
+  <p>Для кого сайт? Зачем человек на него зашёл? Что он должен сделать? Я не сказал, потому что сам об этом не подумал.</p>
+  <p class="big"><span class="mark">Чего нет в контексте, то ИИ додумает.</span></p>
+  <p>Контекст — это всё, что ИИ знает о вашей задаче: ваши сообщения и файлы, которые вы ему дали.</p>
+</div></section>
+
+<section id="skill"><div class="wrap">
+  <h2>Скилл grill-me: «прожарь меня»</h2>
+  <p>Обычно вопросы задаём мы. Скилл всё переворачивает: ИИ не берётся за работу, пока не расспросит вас и не поймёт задачу.</p>
+  <p><strong>Скилл</strong> — это инструкция для ИИ, сохранённая в файл. Один раз написали, дальше пользуемся. Этот написал разработчик Мэтт Покок, я сам им работаю. Вот он целиком:</p>
+  <div class="prompt">
+    <div class="copy"><button type="button" command="--copy" commandfor="sk" aria-label="Скопировать скилл grill-me">Скопировать скилл</button><span role="status"></span></div>
+    <pre id="sk" lang="en">---
+name: grilling
+description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any &#x27;grill&#x27; trigger phrases.
+---
+
+Interview me relentlessly about every aspect of this until we reach a shared understanding. Walk down each branch of the decision tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+
+Ask the questions one at a time, waiting for feedback on each question before continuing. Asking multiple questions at once is bewildering.
+
+If a *fact* can be found by exploring the environment (filesystem, tools, etc.), look it up rather than asking me. The *decisions*, though, are mine — put each one to me and wait for my answer.
+
+Do not act on it until I confirm we have reached a shared understanding.</pre>
+  </div>
+  <h3>Что в нём написано</h3>
+  <ul>
+    <li>Расспрашивай, пока мы не поймём друг друга.</li>
+    <li>Задавай по одному вопросу и жди ответа.</li>
+    <li>К каждому вопросу предлагай свой вариант.</li>
+    <li>Факты ищи сам, а решения оставь человеку.</li>
+    <li>Ничего не делай, пока человек не подтвердит, что всё ясно.</li>
+  </ul>
+  <p><a href="grill-me.md" download>Скачать файлом</a>. Оригинал лежит в <a href="https://github.com/mattpocock/skills">репозитории автора</a>, лицензия MIT. Там есть версия новее, она задаёт вопросы пачками. Для начала удобнее эта, по одному.</p>
+</div></section>
+
+<section id="prozharka"><div class="wrap">
+  <h2>1. Прожариваем свою идею</h2>
+  <ol>
+    <li>Откройте новый чат в ChatGPT.</li>
+    <li>Вставьте скилл и под ним допишите пару фраз о себе:</li>
+  </ol>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s1" aria-label="Скопировать: начало прожарки">Скопировать</button><span role="status"></span></div><pre id="s1">Прожарь меня по этому скиллу, на русском и простыми словами.
+Хочу сайт о своём деле. Я занимаюсь: [ваше дело в двух фразах].</pre></div>
+  <p>Дальше просто отвечайте. Есть карточка на Google Maps, Instagram или старый сайт — дайте ссылку, факты ИИ возьмёт оттуда. Не открылась, приложите скрин.</p>
+  <h3>Как это выглядит</h3>
+  <p>Пример выдуманный, про кофейню:</p>
+  <div class="talk">
+    <p><b>ИИ:</b> Кто ваш главный гость? Мой вариант: туристы, которые ищут кофе рядом с пляжем.</p>
+    <p><b>Вы:</b> Все, кто любит кофе.</p>
+    <p><b>ИИ:</b> Это слишком широко. Вспомните трёх последних гостей. Кто они и зачем зашли?</p>
+    <p><b>Вы:</b> Двое сидели с ноутбуками до обеда. И мама с коляской.</p>
+    <p><b>ИИ:</b> Двое из трёх пришли работать. Тогда на первом экране я бы написал про розетки и тишину, а не про сорт зёрен. Согласны?</p>
+  </div>
+  <h3>Как отвечать</h3>
+  <ul>
+    <li>Говорите голосом, так выходит подробнее и честнее.</li>
+    <li>С вариантом ИИ можно спорить. Для этого он его и предлагает.</li>
+    <li>«Не знаю» — нормальный ответ. Пробел лучше выдумки.</li>
+    <li>Устали — скажите «хватит, подведи итог».</li>
+  </ul>
+</div></section>
+
+<section id="breynshtorm"><div class="wrap">
+  <h2>2. Брейншторм и анализ в том же чате</h2>
+  <p>Прожарка сужает: из тумана получается одно решение. Но иногда нужно сначала увидеть варианты или проверить, не ошибаемся ли мы. Прервите вопросы в любой момент и попросите обычными словами.</p>
+  <h3>Не знаете, какой сайт нужен: брейншторм</h3>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s2" aria-label="Скопировать: брейншторм">Скопировать</button><span role="status"></span></div><pre id="s2">Предложи пять разных идей, каким может быть этот сайт. Для кого каждая и чем плоха?</pre></div>
+  <p>Выберите одну или соедините две.</p>
+  <h3>Идея понравилась: анализ</h3>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s3" aria-label="Скопировать: анализ">Скопировать</button><span role="status"></span></div><pre id="s3">Найди три похожих сайта со ссылками. Что в моей идее слабое, что факт, а что мы только предполагаем?</pre></div>
+  <p>Ссылки откройте сами: ИИ может ошибиться. Потом скажите «продолжай прожарку», и догадки превратятся в решения.</p>
+</div></section>
+
+<section id="fail"><div class="wrap">
+  <h2>3. Сохраняем решения в файл</h2>
+  <p>Новый чат этого разговора не увидит. А файл можно открыть, поправить и дать любому ИИ.</p>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s4" aria-label="Скопировать: сохранить файл">Скопировать</button><span role="status"></span></div><pre id="s4">Всё понятно. Собери то, о чём мы договорились, в файл «о-деле.md», чтобы я его скачал. Ничего не добавляй от себя, а чего не знаем, выпиши отдельно.</pre></div>
+  <p>Файл .md — обычный текст, он открывается в любом текстовом редакторе. Не скачался — скопируйте в заметки.</p>
+  <p class="big">Прочитайте файл сами и исправьте неправду. Что в файле, то будет и на сайте.</p>
+  <p>Телефон и адрес пишите только те, которые готовы показать всем. Паролям, документам и данным клиентов здесь не место.</p>
+</div></section>
+
+<section id="novyy-chat"><div class="wrap">
+  <h2>4. Новый чат делает сайт</h2>
+  <p>Откройте новый чат, приложите файл и напишите:</p>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s5" aria-label="Скопировать: сделать сайт">Скопировать</button><span role="status"></span></div><pre id="s5">Сделай по этому файлу сайт на русском, одной страницей, чтобы хорошо смотрелся на телефоне. Факты бери только из файла. Дай его одним файлом HTML.</pre></div>
+  <p>Почему в новом чате? Это проверка файла. Новый чат не видел прожарки, и если сайт вышел похожим на правду, значит, в файле есть всё нужное.</p>
+  <h3>Если что-то не так на сайте</h3>
+  <p>Посмотрите, есть ли это в файле. Нет — допишите в файл и попросите переделать. Так исправление останется с вами, а не потеряется в чате.</p>
+</div></section>
+
+<section id="sravnenie"><div class="wrap">
+  <h2>Было и стало</h2>
+  <p>Откройте рядом визитку с первого урока и новый сайт. Ответьте себе на три вопроса:</p>
+  <ol>
+    <li>Что на старой визитке было неправдой или общими словами?</li>
+    <li>Что появилось на новой и о чём ИИ раньше не знал?</li>
+    <li>Чего всё ещё не хватает, чтобы показать сайт клиенту?</li>
+  </ol>
+  <p>Третий ответ допишите в файл. С него начнём дальше.</p>
+</div></section>
+
+<section id="shtab"><div class="wrap star">
+  <h2>⭐ Штаб своего дела</h2>
+  <p>Это вторая линия курса, по желанию. Сайт видят ваши клиенты. Штаб видите только вы: в нём ИИ помогает с самой работой.</p>
+  <h3>Зачем он нужен</h3>
+  <p>Обычно мы открываем новый чат и каждый раз объясняем заново: кто я, чем занимаюсь, какие у меня клиенты, как я пишу. Штаб — это папка на компьютере, где всё это уже записано. ИИ открывает её, читает и сразу берётся за дело как помощник, который давно у вас работает.</p>
+  <h3>Как он будет расти</h3>
+  <p>Каждую неделю в штабе появляется одна вещь. Приём тот же, что мы проходим на сайте.</p>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Урок</th><th scope="col">Что появится в штабе</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Страница «Три дела, с которых начать»</td></tr>
+      <tr><td>3</td><td>Сама папка: правила для ИИ и карточки клиентов</td></tr>
+      <tr><td>4</td><td>Исследование по вашему вопросу, например о ценах соседей</td></tr>
+      <tr><td>5</td><td>Готовый пост или коммерческое предложение</td></tr>
+      <tr><td>6</td><td>Одно из трёх дел сделано целиком и проверено</td></tr>
+      <tr><td>7</td><td>Сводка по расписанию: что сделано, что горит, что дальше</td></tr>
+      <tr><td>8</td><td>Совет: ИИ читает всю папку и предлагает, куда двигаться</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Кому браться</h3>
+  <p>Тем, кому сайт даётся легко или кто пришёл на курс за помощником для работы. Если вы новичок, спокойно делайте сайт: следующие уроки от штаба не зависят, начать его можно и позже.</p>
+</div></section>
+
+<section id="shtab-shag"><div class="wrap star">
+  <h2>⭐ Первый шаг: что отдать ИИ</h2>
+  <p>«Хочу, чтобы ИИ делал мою работу» — такая же сырая идея, как «хочу сайт». Поэтому снова прожарка. На выходе одна страница: три дела, с которых стоит начать. Вот как может выглядеть одно из них. Пример выдуманный, снова кофейня:</p>
+  <div class="talk">
+    <p><b>Дело:</b> отвечать на отзывы на картах.</p>
+    <p><b>Сейчас:</b> раз в неделю сажусь вечером и пишу ответы, часть пропускаю.</p>
+    <p><b>ИИ:</b> готовит черновик ответа на каждый отзыв.</p>
+    <p><b>Я:</b> читаю, правлю и публикую сам.</p>
+    <p><b>Что ему нужно:</b> десять моих старых ответов, чтобы писал как я.</p>
+    <p><b>Получилось, если:</b> в черновике я меняю не больше одной фразы.</p>
+  </div>
+  <p>Подходят дела, которые повторяются, отнимают время и легко проверяются. Не подходят те, где ошибка дорого стоит, а вы её не заметите.</p>
+  <p>Откройте отдельный чат, вставьте тот же <a href="#skill">скилл</a> и допишите:</p>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s6" aria-label="Скопировать: прожарка работы">Скопировать</button><span role="status"></span></div><pre id="s6">Прожарь меня по этому скиллу, на русском и простыми словами.
+Хочу выбрать три дела, которые первыми отдам ИИ. Моя работа: [две фразы]. Пройди со мной по обычной неделе.</pre></div>
+  <p>Когда три дела выбраны, попросите:</p>
+  <div class="prompt say"><div class="copy"><button type="button" command="--copy" commandfor="s7" aria-label="Скопировать: страница три дела">Скопировать</button><span role="status"></span></div><pre id="s7">Сделай страницу «Три дела, с которых начать». По каждому: как делаю сейчас, что возьмёт ИИ, что остаётся мне, что ему понадобится и как понять, что получилось. Первым поставь самое маленькое.</pre></div>
+  <p>Страницу сохраните: на третьем уроке она первой ляжет в папку штаба.</p>
+  <p>Имена, телефоны и переписку клиентов в чат не вставляйте. Опишите дело словами.</p>
+</div></section>
+
+<section id="domashka"><div class="wrap">
+  <h2>Домашка</h2>
+  <ol>
+    <li>Прожарьте идею своего сайта скиллом <a href="#skill">grill-me</a>. По ходу попросите <a href="#breynshtorm">варианты и анализ</a>.</li>
+    <li>Сохраните файл о деле, прочитайте его и исправьте неправду (<a href="#fail">как</a>).</li>
+    <li>В новом чате сделайте по файлу сайт (<a href="#novyy-chat">как</a>).</li>
+    <li>Заведите аккаунт на <a href="https://github.com/signup">github.com</a>. Пароль сохраните, он понадобится на следующем уроке.</li>
+    <li>Оформите подписку на агента. Я советую ChatGPT с Codex за 20 долларов в месяц. Можно Claude. Бесплатный вариант тоже есть: ChatGPT, пока хватает лимитов, или OpenCode с бесплатными моделями.</li>
+  </ol>
+  <div class="done"><p><strong>Готово, когда</strong> сданы скрин сайта и файл о деле, а аккаунт на GitHub заведён.</p></div>
+  <h3>Нет своего дела?</h3>
+  <p>Возьмите то, что умеете или хотите попробовать. Можно дело близкого человека, если он согласен.</p>
+  <h3>Чего пока не делать</h3>
+  <p>Не выкладывайте сайт в интернет и ничего не загружайте на GitHub. Это сделаем после третьего урока, вместе с агентом.</p>
+  <h3>Застряли?</h3>
+  <p>Пришлите в чат группы скрин места, где остановились, и напишите, что хотели сделать. Не ждите урока.</p>
+  <h3>⭐ По желанию</h3>
+  <p>Начните <a href="#shtab">штаб своего дела</a>: пройдите прожарку о работе и сделайте страницу «Три дела, с которых начать» (<a href="#shtab-shag">как</a>). <strong>Готово, когда</strong> вы выбрали, с какого дела начнёте. Сдайте страницу или её скрин.</p>
+</div></section>
+
+<section id="dalshe"><div class="wrap">
+  <h2>Что дальше</h2>
+  <p class="big">Сайт живёт в чате, а чат не проект.</p>
+  <p>На третьем уроке у сайта появится дом: папка, файл правил и агент, который в ней работает. И ссылка, которую можно отправить любому.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Николай Демчишин. Школа «Разработка продуктов с помощью ИИ-агентов», 29 декабря 2026.</p></div></footer>
+<button type="button" class="mode" id="mode" aria-pressed="false">Крупно, для экрана</button>
+
+<script>
+const root = document.documentElement;
+const mode = document.getElementById('mode');
+const stops = [document.querySelector('header'), ...document.querySelectorAll('main section')];
+
+function setShow(on) {
+  const here = stops.findLast(s => s.getBoundingClientRect().top <= innerHeight / 3) ?? stops[0];
+  root.classList.toggle('show', on);
+  mode.setAttribute('aria-pressed', on);
+  here.scrollIntoView({ behavior: 'instant' });
+}
+mode.addEventListener('click', () => setShow(!root.classList.contains('show')));
+if (new URLSearchParams(location.search).has('show')) setShow(true);
+
+// В крупном режиме PageDown/PageUp (их же шлёт кликер) и стрелки вправо/влево листают
+// по разделам. Длинный раздел сначала дочитывается до конца.
+addEventListener('keydown', e => {
+  if (!root.classList.contains('show') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const dir = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  const i = Math.max(0, stops.findLastIndex(s => s.getBoundingClientRect().top <= 5));
+  const r = stops[i].getBoundingClientRect();
+  if (dir > 0) {
+    if (r.bottom > innerHeight + 40 && i > 0) scrollBy({ top: Math.min(innerHeight * .8, r.bottom - innerHeight) });
+    else stops[i + 1]?.scrollIntoView();
+  } else {
+    if (r.top < -5) stops[i].scrollIntoView();
+    else stops[i - 1]?.scrollIntoView();
+  }
+});
+
+// Копирование промптов
+const timers = new WeakMap();
+let last = '';
+function legacyCopy(text) {
+  const focus = document.activeElement;
+  const f = Object.assign(document.createElement('textarea'), { value: text });
+  f.readOnly = true;
+  f.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(f);
+  f.select();
+  try { return document.execCommand('copy'); }
+  finally { f.remove(); focus?.focus({ preventScroll: true }); }
+}
+async function copy(button, target) {
+  const text = target.innerText.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { ok = legacyCopy(text); }
+  const tip = button.nextElementSibling;
+  let msg = ok ? 'Скопировано' : 'Не вышло, выделите текст вручную';
+  if (msg === last) msg += '\u00A0';
+  last = msg;
+  clearTimeout(timers.get(button));
+  tip.textContent = '';
+  requestAnimationFrame(() => { tip.textContent = msg; });
+  timers.set(button, setTimeout(() => { tip.textContent = ''; }, 2500));
+}
+if ('CommandEvent' in window) {
+  document.addEventListener('command', e => { if (e.command === '--copy') copy(e.source, e.target); }, true);
+} else {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[command="--copy"]');
+    if (b) copy(b, document.getElementById(b.getAttribute('commandfor')));
+  });
+}
+</script>
+</body>
+</html>
