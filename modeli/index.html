@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какую модель выбрать: Claude и ChatGPT</title>
+<meta name="description" content="Fable, Opus, Sonnet, Haiku и Astra, Sol, Terra, Luna: кто кому соответствует, что кому поручать и как цена связана с лимитами.">
+<style>
+/* Справочная страница вне цикла уроков, поэтому цвет свой, коралловый: в цикле такого нет. */
+:root {
+  --step: #ff8a75;
+  --ink: #000;
+  --paper: #fff;
+  --soft: #f1f1f1;
+  --blue: #0050c8;
+  --pink: #ff0090;
+  --head: "Comic Sans MS", "Comic Neue", "Marker Felt", sans-serif;
+  --text: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; scroll-behavior: smooth; }
+html.show { font-size: 156%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); line-height: 1.55; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4rem); max-width: 14ch; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); margin-block-end: 1.2rem; }
+h3 { font-size: 1.2rem; margin-block: 1.8rem .4rem; }
+p, li { max-width: 62ch; text-wrap: pretty; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-inline-start: 1.4rem; margin: 0 0 1rem; }
+li { margin-block-end: .5rem; }
+a { color: var(--blue); }
+:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+.show .wrap { width: min(100% - 4rem, 50rem); }
+
+header { background: var(--step); padding-block: 4rem 3rem; }
+header p { font-size: 1.25rem; margin-block: 1.4rem 0; max-width: 38ch; }
+.edge { display: block; width: 100%; height: 26px; fill: var(--step); }
+
+section { padding-block: 2.6rem; }
+.show section { min-height: 100svh; padding-block: 2.2rem; }
+.big { font-family: var(--head); font-size: 1.35rem; line-height: 1.35; }
+.mark { background: var(--step); padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+img { display: block; width: 100%; height: auto; }
+
+.table { overflow-x: auto; margin-block-end: 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; vertical-align: top; padding: .7rem 1rem .7rem 0; border-block-end: 3px solid var(--ink); }
+th { font-family: var(--head); }
+
+.prompt { background: var(--soft); border: 3px solid var(--ink); padding: 1rem 1.1rem; margin-block: 1rem 1.4rem; }
+.prompt pre { margin: 0; white-space: pre-wrap; font: inherit; }
+.prompt .copy { display: flex; align-items: center; gap: .8rem; margin-block-end: .8rem; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--step); border: 3px solid var(--ink); padding: .3rem .9rem; min-block-size: 2.4rem; cursor: pointer; }
+button:active { translate: 2px 2px; }
+
+.star { border-inline-start: 12px solid var(--pink); padding-inline-start: 1.3rem; }
+.talk { border-inline-start: 6px solid var(--ink); padding-inline-start: 1.1rem; margin-block-end: 1rem; }
+.talk p { margin-block-end: .6rem; }
+.done { background: var(--step); padding: 1rem 1.2rem; }
+.done p { margin: 0; }
+footer { padding-block: 1rem 5rem; }
+.mode { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; font-size: .9rem; }
+.show .mode { position: absolute; inset-block: 1rem auto; font-size: .6rem; }
+.show img { width: auto; max-width: 100%; max-height: 62svh; }
+@media (max-width: 45rem) { .mode { display: none; } }
+@media (max-width: 30rem) { th, td { font-size: .82rem; padding-inline-end: .5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .mode, .copy { display: none !important; } }
+.models td:first-child, .models td:nth-child(2) { font-weight: 600; }
+.models td.none { font-weight: 400; }
+.shot { width: 100%; max-width: 26rem; margin-block: .7rem 1.2rem; border: 3px solid var(--ink); }
+.shot.small { max-width: 17rem; }
+.price td { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Какую модель выбрать</h1>
+    <p>У Claude и ChatGPT по четыре модели. Одни умнее и дороже, другие проще и дешевле. Разберём, кто кому соответствует и что кому поручать.</p>
+  </div>
+</header>
+<svg class="edge" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V10H1130V18H1010V12H900V22H760V14H640V8H520V20H380V26H250V16H140V22H60V12H0Z"/></svg>
+
+<main>
+<section id="pary"><div class="wrap">
+  <h2>Кто кому соответствует</h2>
+  <div class="table"><table class="models">
+    <thead><tr><th scope="col">Claude</th><th scope="col">ChatGPT</th><th scope="col">Для чего</th></tr></thead>
+    <tbody>
+      <tr><td>Fable</td><td>Astra</td><td>Самые трудные и долгие задачи: большое исследование, ошибка, с которой не справились другие</td></tr>
+      <tr><td>Opus</td><td class="none">нет пары</td><td>Сложная разработка: план, спека, большие изменения в проекте, проверка</td></tr>
+      <tr><td>Sonnet</td><td>Sol</td><td>Повседневная работа: правки сайта, тексты, планы, таблицы</td></tr>
+      <tr><td class="none">нет пары</td><td>Terra</td><td>Понятные тексты, разбор скриншотов, действия в программах и на сайтах</td></tr>
+      <tr><td>Haiku</td><td>Luna</td><td>Простое и массовое: рассортировать, вытащить данные, пересказать</td></tr>
+    </tbody>
+  </table></div>
+  <p>Сверху самые дорогие, снизу самые дешёвые. Официальной таблицы соответствия нет: я сравнил модели по цене и по тому, для чего их советуют сами компании. Пара означает похожую роль, ответы всё равно будут разными.</p>
+</div></section>
+
+<section id="zadachi"><div class="wrap">
+  <h2>Что кому поручать</h2>
+
+  <h3>Fable и Astra: когда остальные не справились</h3>
+  <ul>
+    <li>Найти ошибку, которую другая модель не смогла исправить с нескольких попыток.</li>
+    <li>Изучить много источников и собрать из них один вывод.</li>
+    <li>Сравнить несколько больших договоров или предложений и объяснить выбор.</li>
+    <li>Вести большую задачу несколько часов, от плана до проверки.</li>
+  </ul>
+
+  <h3>Opus: сложная разработка</h3>
+  <ul>
+    <li>Продумать план и написать спеку.</li>
+    <li>Собрать по спеке новую часть сайта.</li>
+    <li>Проверить готовую работу и найти, что упустили.</li>
+    <li>Переделать проект, где правка в одном месте задевает другие.</li>
+  </ul>
+
+  <h3>Sonnet и Sol: каждый день</h3>
+  <ul>
+    <li>Поправить сайт: добавить раздел, форму, цены.</li>
+    <li>Написать пост, письмо или коммерческое предложение.</li>
+    <li>Собрать план из заметок и переписки.</li>
+    <li>Разобраться в таблице с продажами или расходами.</li>
+  </ul>
+
+  <h3>Terra: тексты и всё, что на экране</h3>
+  <ul>
+    <li>Объяснить, что на скриншоте, графике или чертеже.</li>
+    <li>Заполнить форму по данным из документа.</li>
+    <li>Выполнить действия в программе или на сайте вместо вас.</li>
+    <li>Написать понятный текст, когда глубокий анализ не нужен.</li>
+  </ul>
+
+  <h3>Haiku и Luna: просто и много</h3>
+  <ul>
+    <li>Разложить сотню отзывов на хорошие, плохие и вопросы.</li>
+    <li>Вытащить из писем имена, даты и суммы в таблицу.</li>
+    <li>Коротко пересказать длинный текст.</li>
+    <li>Быстро ответить на простой вопрос.</li>
+  </ul>
+  <p>Им нужна точная инструкция: что сделать и как должен выглядеть результат.</p>
+</div></section>
+
+<section id="ceny"><div class="wrap">
+  <h2>Сколько стоят</h2>
+  <div class="table"><table class="price">
+    <thead><tr><th scope="col">Модель</th><th scope="col">Прочитать</th><th scope="col">Написать</th><th scope="col">Разница</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fable, Astra</b></td><td>8 $</td><td>40 $</td><td>в 4 раза дороже</td></tr>
+      <tr><td><b>Opus</b></td><td>4 $</td><td>20 $</td><td>в 2 раза дороже</td></tr>
+      <tr><td><b>Sonnet, Sol</b></td><td>2 $</td><td>10 $</td><td>точка отсчёта</td></tr>
+      <tr><td><b>Terra</b></td><td>1 $</td><td>5 $</td><td>в 2 раза дешевле</td></tr>
+      <tr><td><b>Haiku, Luna</b></td><td>0,10 $</td><td>0,50 $</td><td>в 20 раз дешевле</td></tr>
+    </tbody>
+  </table></div>
+  <p>Цена за миллион токенов. Токен — это кусочек текста, обычно часть слова. Большие запросы у Haiku и у всех моделей ChatGPT стоят дороже.</p>
+  <div class="done"><p><strong>Цена и лимиты.</strong> По подписке вы эти суммы не платите. Но цена показывает, как быстро уходит лимит: чем дороже модель, тем быстрее он закончится на той же работе.</p></div>
+  <h3>Насколько это точно</h3>
+  <p>У ChatGPT расход в кредитах пропорционален цене: Luna тратит в 20 раз меньше, чем Sol. Исключение сейчас Astra: в подписку за 20 долларов её включили щедрее, и лимита хватает примерно на столько же сообщений, что и у Sol. Claude точных пропорций не публикует, поэтому там это ориентир.</p>
+  <p>Расход зависит и от самой задачи. Длинный чат, большие файлы и долгие раздумья съедают больше.</p>
+</div></section>
+
+<section id="vybor"><div class="wrap">
+  <h2>С чего начать</h2>
+  <p class="big"><span class="mark">В Claude Code берите Opus, в Codex берите Sol.</span></p>
+  <p>Если результат слабый, не спешите менять модель. Идите по порядку:</p>
+  <ol>
+    <li>Уточните задачу. Чаще всего модели не хватает контекста.</li>
+    <li>Поднимите усилие. Это настройка рядом с выбором модели: сколько она думает перед ответом.</li>
+    <li>Возьмите модель выше по таблице.</li>
+  </ol>
+  <p>А если задача простая и повторяется, спуститесь на строку ниже. Справилась — оставляйте её.</p>
+</div></section>
+
+<section id="dostup"><div class="wrap">
+  <h2>Что есть в вашей подписке</h2>
+  <div class="table"><table>
+    <thead><tr><th scope="col">В месяц</th><th scope="col">Claude</th><th scope="col">ChatGPT</th></tr></thead>
+    <tbody>
+      <tr><td>Бесплатно</td><td>Sonnet и Haiku, без Claude Code</td><td>Luna и Terra, Codex с ограничениями</td></tr>
+      <tr><td>20 $</td><td>Ещё Opus и Claude Code. Fable за отдельную плату</td><td>Ещё Sol и Astra, больше Codex</td></tr>
+      <tr><td>От 100 $</td><td>Ещё Fable, до половины недельного лимита</td><td>Те же модели, лимиты больше</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="kontekst"><div class="wrap">
+  <h2>Сколько модель помнит</h2>
+  <p>Размер контекста показывает, сколько текста модель видит за раз. У всех восьми он около миллиона токенов, это примерно 2500 страниц на английском. На русском обычно помещается меньше.</p>
+  <p>В приложениях запас бывает скромнее: в Codex у Astra по умолчанию 272 тысячи токенов, у Sol 500 тысяч.</p>
+  <h3>Автосжатие в Claude Code</h3>
+  <p>Когда разговор разрастается, Claude Code сам сворачивает старые сообщения в короткую сводку. Когда это делать, можно выбрать в настройках контекста.</p>
+  <ol>
+    <li>Нажмите на полоску справа от названия модели и усилия:
+      <img class="shot small" src="kontekst-knopka.png" width="444" height="162" alt="Внизу окна Claude Code: Opus 5.6, усилие «Средний» и кнопка с жёлтой полоской. Подсказка над ней показывает, сколько контекста занято"></li>
+    <li>В меню найдите «Автосжатие при» и выберите <b>400 тыс.</b>, я рекомендую это значение:
+      <img class="shot" src="kontekst-menu.png" width="696" height="306" alt="Меню «Контекст»: использовано 82 %, автосжатие при 400 тыс."></li>
+  </ol>
+  <p>Чем ниже значение, тем меньше расходуется лимит, но тем раньше подробности разговора превратятся в сводку.</p>
+  <p>Поэтому новую задачу начинайте в новом чате, а важное храните в файле.</p>
+</div></section>
+
+<section id="versii"><div class="wrap">
+  <h2>Что значат цифры в названии</h2>
+  <p>Имя говорит о классе модели, цифра о версии. Astra 6.3 и Luna 6 — разные модели, Luna не старая Astra. Когда выходит новая версия, цифра меняется, а роль обычно остаётся.</p>
+  <p>На 30 декабря 2026 года это Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 и GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna. Цены и лимиты меняются часто, сверяйтесь с источниками:</p>
+  <ul>
+    <li>Claude: <a href="https://platform.claude.com/docs/en/models/overview">модели</a>, <a href="https://claude.com/pricing">цены и подписки</a>, <a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans">контекст</a></li>
+    <li>ChatGPT: <a href="https://learn.chatgpt.com/docs/models">модели</a>, <a href="https://developers.openai.com/api/docs/pricing">цены</a>, <a href="https://chatgpt.com/pricing/">подписки</a>, <a href="https://learn.chatgpt.com/docs/pricing">лимиты</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Николай Демчишин. Школа «Разработка продуктов с помощью ИИ-агентов», 30 декабря 2026.</p></div></footer>
+<button type="button" class="mode" id="mode" aria-pressed="false">Крупно, для экрана</button>
+
+<script>
+const root = document.documentElement;
+const mode = document.getElementById('mode');
+const stops = [document.querySelector('header'), ...document.querySelectorAll('main section')];
+
+function setShow(on) {
+  const here = stops.findLast(s => s.getBoundingClientRect().top <= innerHeight / 3) ?? stops[0];
+  root.classList.toggle('show', on);
+  mode.setAttribute('aria-pressed', on);
+  here.scrollIntoView({ behavior: 'instant' });
+}
+mode.addEventListener('click', () => setShow(!root.classList.contains('show')));
+if (new URLSearchParams(location.search).has('show')) setShow(true);
+
+// В крупном режиме PageDown/PageUp (их же шлёт кликер) и стрелки вправо/влево листают
+// по разделам. Длинный раздел сначала дочитывается до конца.
+addEventListener('keydown', e => {
+  if (!root.classList.contains('show') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const dir = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  const i = Math.max(0, stops.findLastIndex(s => s.getBoundingClientRect().top <= 5));
+  const r = stops[i].getBoundingClientRect();
+  if (dir > 0) {
+    if (r.bottom > innerHeight + 40 && i > 0) scrollBy({ top: Math.min(innerHeight * .8, r.bottom - innerHeight) });
+    else stops[i + 1]?.scrollIntoView();
+  } else {
+    if (r.top < -5) stops[i].scrollIntoView();
+    else stops[i - 1]?.scrollIntoView();
+  }
+});
+</script>
+</body>
+</html>
